@@ -2,10 +2,11 @@ package main
 
 import (
 	"encoding/json"
-	"fmt"
+	"html/template"
 	"io"
 	"log"
 	"net/http"
+	"os"
 )
 
 type Response struct {
@@ -29,15 +30,22 @@ func main() {
 		log.Fatal(err)
 	}
 
+	// Create images slice from Response struct
 	var images []Response
 
 	if err := json.Unmarshal(data, &images); err != nil {
 		log.Fatal(err)
 	}
 
-	for _, image := range images {
-		fmt.Println("Date:", image.Date)
-		fmt.Println("Title:", image.Title)
-		fmt.Println("URL", image.URL)
+	// Writing to the template file
+	var tmplFile = "images.tmpl"
+	tmpl, err := template.New(tmplFile).ParseFiles(tmplFile)
+	if err != nil {
+		log.Fatal(err)
+	}
+
+	err = tmpl.Execute(os.Stdout, images)
+	if err != nil {
+		log.Fatal(err)
 	}
 }

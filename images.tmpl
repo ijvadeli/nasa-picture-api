@@ -1,0 +1,9 @@
+{{ range . }}
+
+<h1>Title: {{ .Title }}</h1>
+
+<small>Date: {{ .Date }}</small>
+
+<img src="{{ .URL }}" alt="{{ .URL }}"/>
+
+{{ end }}
