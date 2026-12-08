@@ -1,9 +1,10 @@
 {{ range . }}
 
-<h1>Title: {{ .Title }}</h1>
+<h1>{{ .Title }}</h1>
+<p>Published on {{ .Date }}</p>
 
-<small>Date: {{ .Date }}</small>
+<img src="{{ .URL }}" alt="{{ .URL }}" width=500/>
 
-<img src="{{ .URL }}" alt="{{ .URL }}"/>
+<p><a href="{{ .Original }}">Link to source</a></p>
 
 {{ end }}

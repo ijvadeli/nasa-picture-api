@@ -6,13 +6,13 @@ import (
 	"io"
 	"log"
 	"net/http"
-	"os"
 )
 
 type Response struct {
-	Date  string `json:"date"`
-	Title string `json:"title"`
-	URL   string `json:"hdurl"`
+	Date     string `json:"date"`
+	Title    string `json:"title"`
+	URL      string `json:"hdurl"`
+	Original string `json:"url"`
 }
 
 func main() {
@@ -44,8 +44,18 @@ func main() {
 		log.Fatal(err)
 	}
 
-	err = tmpl.Execute(os.Stdout, images)
-	if err != nil {
-		log.Fatal(err)
-	}
+	// Web server router
+	r := http.NewServeMux()
+
+	// Router handlerfunc for home to display images.tmpl content
+	r.HandleFunc("/", func(w http.ResponseWriter, r *http.Request) {
+		err := tmpl.Execute(w, images)
+		if err != nil {
+			http.Error(w, err.Error(), http.StatusInternalServerError)
+		}
+	})
+
+	log.Println("Running at http://localhost:8080")
+	// Listen and serve on port 8080
+	log.Fatal(http.ListenAndServe(":8080", r))
 }
